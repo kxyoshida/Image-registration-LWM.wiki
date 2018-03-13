@@ -29,3 +29,8 @@
 7. Leave the columns of cx and cy, left and right as target and origin, respectively and save the table as tab-limited text file without header.
 8. Run "python findLWM.py (input) (output)" and obtain the coefficients table. 
 9. In ImageJ, import the coefficient table as a Results Table and run "Interpolate_LWM" plugin.
+## References
+1. Churchman, L. S. and Spudich, J. a (2012). Colocalization of Fluorescent Probes: Accurate and Precise Registration with Nanometer Resolution. Cold Spring Harb. Protoc. 2012, pdb.top067918-top067918.
+2. Churchman, L. S., Okten, Z., Rock, R. S., Dawson, J. F. and Spudich, J. a (2005). Single molecule high-resolution colocalization of Cy3 and Cy5 attached to macromolecules measures intramolecular distances through time. Proc. Natl. Acad. Sci. U. S. A. 102, 1419–1423.
+3. Goshtasby, A. (1988). Image registration by local approximation methods. Image Vis. Comput. 6, 255–261.
+4. Olivo-Marin, J. C. (2002). Extraction of spots in biological images using multiscale products. Pattern Recognit. 35, 1989–1996.

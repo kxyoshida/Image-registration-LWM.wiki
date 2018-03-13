@@ -14,7 +14,7 @@
 
 # How to use the programs:
 ## What you need:
-* ImageJ macro file "smFRETAnalysis.ijm" –– which summarises the macro functions to be used in the following sequence of image registration.
+* ImageJ macro file "ImageRegistrationLWM.ijm" –– which summarises the macro functions to be used in the following sequence of image registration.
 * "Spot_Extraction_Filter.java" –– an ImageJ plugin coding À Trous wavelet filter. You need to compile the plugin. *https://github.com/kxyoshida/Spot-Extraction-Filter* Require compiling on ImageJ.
 * "findLWM.py" –– a python 2.7 script to calculate the mapping coefficient for the succeeding image transformation. Requires numpy and scipy.
 * "Interpolate_LWM.java" –– an ImageJ plugin for the image transformation based on the obtained mapping coefficients.

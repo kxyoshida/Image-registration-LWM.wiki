@@ -22,7 +22,7 @@
 * "Interpolate_LWM.java" –– an ImageJ plugin for the image transformation based on the obtained mapping coefficients.
 ## Fix the ROIs for G and R channels.
 ## Make a table for paired images of fiducial markers.
-1. Open the pair of images ("ImageG.tif" and "ImageR.tif") in ImageJ. If you make a composite image by combining these images, you will notice the difference in the positions of the spots (the _left_ image shown above).
+1. Open the pair of images ("ImageG.tif" and "ImageR.tif", should be the same pixel size) in ImageJ. If you make a composite image by combining these images, you will notice the difference in the positions of the spots (the _left_ image shown above).
 2. Run "Spot extraction filter" plugin against each image to obtain "ImageG_ad.tif" and "ImageR_ad.tif".
 3. Activate "ImageG_ad.tif", "Process>Find Maxima..." selecting "Point Selection" and checking "Exclude edge maxima". Set the Noise tolerance as appropriate (10.0 in case of the given examples).  
 4. Run "Disassemble multi-point selection" macro, producing the associated file "RoiSetG.zip". To save the RoiManager, after "Deselect", More>Save...

@@ -34,6 +34,8 @@
 10. Leave the columns of cx and cy and delete the other columns and header. Save the table as tab-limited text file ("CP.txt"). Now only four columns remain, from left to right, cx and cy of G channel, and cx and cy of R channel.
 11. Run "python findLWM.py (input) (output)" and obtain the coefficients table. In the example, "python findLWM.py CP.txt TableLWM.txt".
 12. In ImageJ, import the coefficient table "TableLWM.txt" as a Results Table. Activate the target image "ImageR.tif" and run "Interpolate_LWM" plugin, obtaining the _right_ image shown above.
+## Remarks
+*If the registration does not work, it is often the case that some of the fiducial markers are wrongly paired. First check the pairing carefully before increasing the number of markers.
 ## References
 1. Churchman, L. S. and Spudich, J. a (2012). Colocalization of Fluorescent Probes: Accurate and Precise Registration with Nanometer Resolution. Cold Spring Harb. Protoc. 2012, pdb.top067918-top067918.
 2. Churchman, L. S., Okten, Z., Rock, R. S., Dawson, J. F. and Spudich, J. a (2005). Single molecule high-resolution colocalization of Cy3 and Cy5 attached to macromolecules measures intramolecular distances through time. Proc. Natl. Acad. Sci. U. S. A. 102, 1419–1423.

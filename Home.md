@@ -13,7 +13,8 @@
 * First check the mapping by applying the transform to the (wavelet-filtered) image of control points themselves. 
 
 # How to use the programs (illustration with the files in Example folder):
-![Before registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeBefore.jpg?raw=true) [After registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeAfter.jpg?raw=true)
+![Before registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeBefore.jpg?raw=true) 
+![After registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeAfter.jpg?raw=true)
 ## What you need:
 * ImageJ macro file "ImageRegistrationLWM.ijm" –– which summarises the macro functions to be used in the following sequence of image registration.
 * "Spot_Extraction_Filter.java" –– an ImageJ plugin coding À Trous wavelet filter. You need to compile the plugin. *https://github.com/kxyoshida/Spot-Extraction-Filter* Require compiling on ImageJ.

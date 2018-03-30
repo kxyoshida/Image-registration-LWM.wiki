@@ -12,7 +12,8 @@
 7. Transform the target image to the original coordinate using the coefficients calculated in the previous step.
 * First check the mapping by applying the transform to the (wavelet-filtered) image of control points themselves. 
 
-# How to use the programs:
+# How to use the programs (illustration with the files in Example folder):
+![Before registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeBefore.jpg?raw=true) [After registration](https://github.com/kxyoshida/Image-registration-LWM/blob/master/Example1/CompositeAfter.jpg?raw=true)
 ## What you need:
 * ImageJ macro file "ImageRegistrationLWM.ijm" –– which summarises the macro functions to be used in the following sequence of image registration.
 * "Spot_Extraction_Filter.java" –– an ImageJ plugin coding À Trous wavelet filter. You need to compile the plugin. *https://github.com/kxyoshida/Spot-Extraction-Filter* Require compiling on ImageJ.
@@ -20,15 +21,18 @@
 * "Interpolate_LWM.java" –– an ImageJ plugin for the image transformation based on the obtained mapping coefficients.
 ## Fix the ROIs for G and R channels.
 ## Make a table for paired images of fiducial markers.
-1. Open the pair of images in ImageJ and run "Spot extraction filter" plugin against each image.
-2. Process>Find Maxima... Point Selection. Exclude edge maxima. Set the Noise tolerance as appropriate.
-3. Run "Disassemble multi-point selection" macro. Save the RoiManager. After "Deselect", More>Save...
-4. Run "ROIManager2ResultsTable" macro.
-5. Against the filtered image, run "Polish Spots against AD files" macro. Save the Results Table.
-6. Open the results tables in Excel and align the paired positions. Eliminate the orphan points.
-7. Leave the columns of cx and cy, left and right as target and origin, respectively and save the table as tab-limited text file without header.
-8. Run "python findLWM.py (input) (output)" and obtain the coefficients table. 
-9. In ImageJ, import the coefficient table as a Results Table and run "Interpolate_LWM" plugin.
+1. Open the pair of images ("ImageG.tif" and "ImageR.tif") in ImageJ. If you make a composite image by combining these images, you will notice the difference in the positions of the spots.
+2. Run "Spot extraction filter" plugin against each image to obtain "ImageG_ad.tif" and "ImageR_ad.tif".
+3. Activate "ImageG_ad.tif", "Process>Find Maxima..." selecting "Point Selection" and checking "Exclude edge maxima". Set the Noise tolerance as appropriate (10.0 in case of the given examples).  
+4. Run "Disassemble multi-point selection" macro, producing the associated file "RoiSetG.zip". To save the RoiManager, after "Deselect", More>Save...
+5. Run "ROIManager2ResultsTable" macro.
+6. Against the filtered image "ImageG_ad.tif", run "Polish Spots against AD files" macro. New columns "cx", "cy", and "intensity" will appear in the Results Table, which represent the x y coordinates of the centre of the mass of the target spot and its intensity. Save the Results Table (as "ResultsG.xls"). 
+7. Activate "ImageR_ad.tif" and repeat 3-6, which will produce "RoiSetR.zip" and "ResultsR.xls"
+8. Open the results tables ("ResultsG.xls" and "ResultsR.xls") in Excel and place the columns side by side, left and right as origin and target, respectively. For example, if you want to finally transfrom R-channel image to G channel, place "ResultsG.xls" in the left to "ResultsR.xls". 
+9. Compare the values line by line, and pair the corresponding points. Eliminate the orphan points. Also eliminate the line showing "-1" values that represent the polishing window was too close to the border of the image. Finally we will have an excel file like "CP.xls".
+10. Leave the columns of cx and cy and delete the other columns and header. Save the table as tab-limited text file ("CP.txt"). Now only four columns remain, from left to right, cx and cy of G channel, and cx and cy of R channel.
+11. Run "python findLWM.py (input) (output)" and obtain the coefficients table. In the example, "python findLWM.py CP.txt TableLWM.txt".
+12. In ImageJ, import the coefficient table "TableLWM.txt" as a Results Table. Activate the target image "ImageR.tif" and run "Interpolate_LWM" plugin.
 ## References
 1. Churchman, L. S. and Spudich, J. a (2012). Colocalization of Fluorescent Probes: Accurate and Precise Registration with Nanometer Resolution. Cold Spring Harb. Protoc. 2012, pdb.top067918-top067918.
 2. Churchman, L. S., Okten, Z., Rock, R. S., Dawson, J. F. and Spudich, J. a (2005). Single molecule high-resolution colocalization of Cy3 and Cy5 attached to macromolecules measures intramolecular distances through time. Proc. Natl. Acad. Sci. U. S. A. 102, 1419–1423.

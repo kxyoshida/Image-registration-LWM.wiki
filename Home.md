@@ -22,7 +22,7 @@
 * "Interpolate_LWM.java" –– an ImageJ plugin for the image transformation based on the obtained mapping coefficients.
 ## Fix the ROIs for G and R channels.
 ## Make a table for paired images of fiducial markers.
-1. Open the pair of images ("ImageG.tif" and "ImageR.tif") in ImageJ. If you make a composite image by combining these images, you will notice the difference in the positions of the spots.
+1. Open the pair of images ("ImageG.tif" and "ImageR.tif") in ImageJ. If you make a composite image by combining these images, you will notice the difference in the positions of the spots (the _left_ image shown above).
 2. Run "Spot extraction filter" plugin against each image to obtain "ImageG_ad.tif" and "ImageR_ad.tif".
 3. Activate "ImageG_ad.tif", "Process>Find Maxima..." selecting "Point Selection" and checking "Exclude edge maxima". Set the Noise tolerance as appropriate (10.0 in case of the given examples).  
 4. Run "Disassemble multi-point selection" macro, producing the associated file "RoiSetG.zip". To save the RoiManager, after "Deselect", More>Save...
@@ -33,7 +33,7 @@
 9. Compare the values line by line, and pair the corresponding points. Eliminate the orphan points. Also eliminate the line showing "-1" values that represent the polishing window was too close to the border of the image. Finally we will have an excel file like "CP.xls".
 10. Leave the columns of cx and cy and delete the other columns and header. Save the table as tab-limited text file ("CP.txt"). Now only four columns remain, from left to right, cx and cy of G channel, and cx and cy of R channel.
 11. Run "python findLWM.py (input) (output)" and obtain the coefficients table. In the example, "python findLWM.py CP.txt TableLWM.txt".
-12. In ImageJ, import the coefficient table "TableLWM.txt" as a Results Table. Activate the target image "ImageR.tif" and run "Interpolate_LWM" plugin.
+12. In ImageJ, import the coefficient table "TableLWM.txt" as a Results Table. Activate the target image "ImageR.tif" and run "Interpolate_LWM" plugin, obtaining the _right_ image shown above.
 ## References
 1. Churchman, L. S. and Spudich, J. a (2012). Colocalization of Fluorescent Probes: Accurate and Precise Registration with Nanometer Resolution. Cold Spring Harb. Protoc. 2012, pdb.top067918-top067918.
 2. Churchman, L. S., Okten, Z., Rock, R. S., Dawson, J. F. and Spudich, J. a (2005). Single molecule high-resolution colocalization of Cy3 and Cy5 attached to macromolecules measures intramolecular distances through time. Proc. Natl. Acad. Sci. U. S. A. 102, 1419–1423.
